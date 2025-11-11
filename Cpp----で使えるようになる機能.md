@@ -67,4 +67,58 @@ int main(void)
 この他にも色々な便利な機能があるので [C++ 標準ライブラリ string](https://ja.wikibooks.org/wiki/C%2B%2B/%E6%A8%99%E6%BA%96%E3%83%A9%E3%82%A4%E3%83%96%E3%83%A9%E3%83%AA/string)を見るとよい。
 
 ## vector
-Cで配列があったがそれは最初に配列のサイズを指定しなければいけなかった。また、配列
+Cで配列があったがそれは最初に配列のサイズを指定しなければいけなかった。また、配列のサイズを変えようとすると`malloc()`などのポインタの操作が必須である。  
+そこで、C++では`vector`というクラスが用意されており、それを使うことで可変な配列(要素数が変わってもいい)を扱うことができる。  
+  
+これを使用するには
+```cpp
+#include <vector>
+using namespace std;
+```
+をしておく必要がある。　　
+`vector`型の変数(インスタンス)を生成するには、
+```cpp
+vector<使用する型> nums(初期の要素数);
+```
+にする。また、これの他にも複数の初期化方法があり
+```cpp
+vector<int> nums = { 0, 1, 2, 3 };  // 要素を指定する
+vector<int> nums;                   // 空の配列で初期化
+```
+がある。これはそれぞれ状況によって使い分ける。  
+このvectorでは要素の追加や削除などが簡単にできる。
+- 値を取得する
+```cpp
+vector<int> nums = { 0, 1, 2, 3, 4};
+printf("%d\n", nums[2]);  // 配列と同じようにアクセスできる。
+```
+- 一番後ろに値を追加する
+```cpp
+vector<int> nums = { 0, 1, 2, 3, 4};
+nums.push_back(5);  // { 0, 1, 2, 3, 4, 5 } になる
+```
+- 一番後ろの値を除去する
+```cpp
+vector<int> nums = { 0, 1, 2, 3, 4};
+nums.pop_back();  // { 0, 1, 2, 3 } になる
+```
+
+- 全ての要素を除去する
+```cpp
+vector<int> nums = { 0, 1, 2, 3, 4};
+nums.clear();  // { } になる
+```
+
+- 安全に値の取得をする(指定した数字が範囲外の時、例外を出してくれる)
+```cpp
+vector<int> nums = { 0, 1, 2, 3, 4};
+printf("%d\n", nums.at(5));  // ここで例外を出すのでクラッシュしない(libc++abi: terminating due to uncaught exception of type std::out_of_range: vector)
+```
+
+- 配列のサイズを取得する
+```cpp
+vector<int> nums = { 0, 1, 2, 3, 4};
+printf("%d\n", nums.size());
+```
+
+この他にも色々な機能があるので[C++ 標準ライブラリ vector](https://ja.wikibooks.org/wiki/C%2B%2B/%E6%A8%99%E6%BA%96%E3%83%A9%E3%82%A4%E3%83%96%E3%83%A9%E3%83%AA/vector)を見るとよい。
