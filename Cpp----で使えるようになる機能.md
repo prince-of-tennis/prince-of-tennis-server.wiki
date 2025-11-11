@@ -149,6 +149,6 @@ unique_ptr<int> p = make_unique<int>(num);
 このように、
 |ポインタの型|ポインタを定義して、初期値を代入する(`malloc`と同じ)|
 |---------------|-----------------|
-|`unique_ptr<型`|`make_unique<型>(初期化用の値)`|
+|`unique_ptr<型>`|`make_unique<型>(初期化用の値)`|
   
 少し難しいと思うので、とりあえず. **`malloc`を使う場面があったら、変わりに`unique_ptr<>`の型で`make_unique`を使っておけばいい**と考えていい
