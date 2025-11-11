@@ -64,6 +64,7 @@ int main(void)
     string result3 = result2;  // 文字列のコピー
 }
 ```
+この他にも色々な便利な機能があるので [C++ 標準ライブラリ string](https://ja.wikibooks.org/wiki/C%2B%2B/%E6%A8%99%E6%BA%96%E3%83%A9%E3%82%A4%E3%83%96%E3%83%A9%E3%83%AA/string)を見るとよい。
 
 ## vector
 Cで配列があったがそれは最初に配列のサイズを指定しなければいけなかった。また、配列
